@@ -65,7 +65,7 @@ nav span{position:absolute;right:100%;font:500 12px var(--sans);opacity:0;transf
 #next svg{width:28px}
 [data-index="0"] #nextRow,[data-index="4"] #nextRow{display:none}
 dialog{margin:0 0 0 auto;padding:0;border:0;background:#faf0de;color:var(--ink);width:min(490px,100vw);height:100%;max-width:100%;max-height:100%;overscroll-behavior:contain}
-dialog[open]{animation:slide .55s cubic-bezier(.16,1,.3,1)}
+dialog.slide[open]{animation:slide .55s cubic-bezier(.16,1,.3,1)}
 dialog::backdrop{background:#10203268;backdrop-filter:blur(5px)}
 @keyframes slide{from{transform:translateX(100%)}}
 .sheet{display:flex;min-height:100%;padding:clamp(26px,4vw,56px) clamp(22px,4vw,46px);flex-direction:column}

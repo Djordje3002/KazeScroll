@@ -102,9 +102,13 @@
   }
   for(const button of triggers)button.onclick=()=>go(+button.dataset.stop);
   $('next').onclick=()=>go(chapter+1);
-  $('menu').onclick=()=>{stop();panel.showModal()};
+  $('menu').onclick=()=>{
+    stop();
+    panel.classList.toggle('slide',!state.calm);
+    panel.showModal();
+  };
   $('close').onclick=()=>panel.close();
-  panel.addEventListener('click',e=>{if(e.clientX<panel.getBoundingClientRect().left)panel.close()});
+  panel.addEventListener('click',e=>{if(e.target===panel&&e.clientX<panel.getBoundingClientRect().left)panel.close()});
   panel.onclose=()=>{sizeIfNeeded();finish();schedule()};
   function motion(value){
     state.calm=value;

@@ -11,6 +11,7 @@ try {
   for (const [width,height] of [[1440,880],[390,844],[320,640]]) {
     const page = await browser.newPage({viewport:{width,height}, reducedMotion: 'reduce'});
     page.on('pageerror', error=>errors.push(error.message));
+    page.setDefaultTimeout(8500);
     const response=await page.goto(base,{waitUntil:'networkidle'});
     assert.equal(response.status(),200);
     await page.waitForSelector('#poster[hidden]',{state:'attached'});
@@ -31,9 +32,14 @@ try {
     await page.waitForSelector('#stage[data-index="0"]');
     await page.locator('#menu').click();
     await page.locator('#motion').click();
+    assert.ok(await page.locator('#chapters').isVisible());
     await page.locator('#close').click();
     await page.keyboard.press('ArrowDown');
     await page.waitForSelector('#stage[data-index="1"]');
+    await page.waitForFunction(()=>Number(document.querySelector('section:not([inert])').style.opacity)>.98);
+    await page.locator('#menu').click();
+    await page.locator('.list button').nth(3).click();
+    await page.waitForSelector('#stage[data-index="3"]');
     await page.waitForFunction(()=>Number(document.querySelector('section:not([inert])').style.opacity)>.98);
     assert.deepEqual(errors,[]);
     await page.close();
