@@ -5,7 +5,7 @@
 <h1 align="center">Kaze · 風</h1>
 
 <p align="center">
-  A red-crowned crane follows the wind through four seasons in Japan.
+  Follow a red-crowned crane through four seasons in Japan. Scroll backward to draw the ink across the paper in reverse.
 </p>
 
 <p align="center">
@@ -14,9 +14,17 @@
   &nbsp; · &nbsp; <a href="#run-locally">Run locally</a>
 </p>
 
-[![Mount Fuji, a fishing boat and a lakeside pagoda in the prologue landscape](art/dawn.webp)](https://djordje3002.github.io/KazeScroll/)
+[![Mount Fuji above a fishing boat in the dawn landscape](art/dawn.webp)](https://djordje3002.github.io/KazeScroll/)
 
-A fishing boat rests below Mount Fuji. A crane lifts into the morning sky. Scroll to follow her over a cherry-lined river, out to sea and back to a lake in winter. Reversing the scroll rolls the ink back across the paper.
+## Catch the change of season
+
+Scroll slowly from dawn into spring. Stop when the cherry trees reach the lake, then scroll back. The edge of the ink follows the same path in both directions because [the renderer](print.js) reuses a seeded pattern.
+
+These diagrams show the transition mask from [print.js](print.js) at three scroll positions. Red shows where spring has replaced the dawn painting. Watch the narrow streaks near the edge. They come from a second layer of noise stretched along the paper.
+
+| 35% · First marks | 48% · Across the water | 60% · Sky clearing |
+| :---: | :---: | :---: |
+| ![The spring layer enters from the lower right](docs/ink-35.png) | ![Ink spreads across the centre in horizontal streaks](docs/ink-48.png) | ![Only the upper left still shows the first painting](docs/ink-60.png) |
 
 ## Four seasons
 
@@ -47,6 +55,16 @@ Release a lantern from the water. Tap in different places to send a trail of lig
 </tr>
 </table>
 
+## The last flight
+
+<img align="right" src="art/crane.webp" width="27%" alt="Red-crowned crane in flight">
+
+Press **End** to go straight to winter. Tap the lake in several places to release lanterns, then press **Home** to return to the rising sun.
+
+The crane has its own flight path. On a wide screen it passes across the upper half of each print. On a phone, it flies lower to leave room for the story above the landscape.
+
+<br clear="right">
+
 ## Controls
 
 | Input | Action |
@@ -61,8 +79,6 @@ Release a lantern from the water. Tap in different places to send a trail of lig
 The initial motion setting follows the device preference. Sound starts only on request.
 
 ## How it works
-
-<img align="right" src="art/crane.webp" width="30%" alt="Red-crowned crane in flight">
 
 The artwork consists of five original AI-generated landscapes and a transparent crane, inspired by Japanese woodblock prints. The sky, sun, paper texture, weather, flock and lanterns are composed in the browser. Portrait screens use a separate flight path and crop so the text sits above the scenery.
 
@@ -92,4 +108,6 @@ npm install --no-save --ignore-scripts playwright-core@1.55.0
 node tests/check.mjs
 ```
 
-The [browser check](../../actions/workflows/check.yml) visits every chapter at three viewport sizes and saves preview images. The deployed site is served from the root of the `gh-pages` branch. To publish an approved revision of `main`, run `git push origin main:gh-pages`.
+The [browser check](https://github.com/Djordje3002/KazeScroll/actions/workflows/check.yml) visits every chapter at three viewport sizes and saves preview images. The deployed site is served from the root of the `gh-pages` branch. To publish an approved revision of `main`, run `git push origin main:gh-pages`.
+
+[Begin the journey ↗](https://djordje3002.github.io/KazeScroll/) · [More interactive projects](https://github.com/Djordje3002#03--creative-development--3d)
